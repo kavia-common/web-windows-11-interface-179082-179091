@@ -1,49 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import logo from './logo.svg';
+import React from 'react';
+import './index.css';
 import './App.css';
+import { UIStoreProvider, useUIStore } from './state/useUIStore';
+import Desktop from './components/Desktop';
+import Taskbar from './components/Taskbar';
+import StartMenu from './components/StartMenu';
+import SystemTray from './components/SystemTray';
+import WindowManager from './components/WindowManager';
+import Notifications from './components/Notifications';
+import SettingsModal from './components/SettingsModal';
+import SearchBox from './components/SearchBox';
 
 // PUBLIC_INTERFACE
-function App() {
-  const [theme, setTheme] = useState('light');
-
-  // Effect to apply theme to document element
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  // PUBLIC_INTERFACE
-  const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
-  };
-
+function AppShell() {
+  /** The AppShell composes all major UI pieces of the Windows 11 clone. */
+  const { state } = useUIStore();
   return (
-    <div className="App">
-      <header className="App-header">
-        <button 
-          className="theme-toggle" 
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        >
-          {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
-        </button>
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <p>
-          Current theme: <strong>{theme}</strong>
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="os-root" data-theme={state.theme}>
+      <Desktop />
+      <WindowManager />
+      <Taskbar />
+      {state.startOpen && <StartMenu />}
+      <SystemTray />
+      {state.showNotifications && <Notifications />}
+      {state.showSettings && <SettingsModal />}
+      <SearchBox />
     </div>
   );
 }
 
-export default App;
+// PUBLIC_INTERFACE
+export default function App() {
+  /** App wraps AppShell with the UIStoreProvider */
+  return (
+    <UIStoreProvider>
+      <AppShell />
+    </UIStoreProvider>
+  );
+}
