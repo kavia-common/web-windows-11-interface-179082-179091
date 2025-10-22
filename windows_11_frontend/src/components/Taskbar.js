@@ -1,5 +1,6 @@
 import React from 'react';
 import { useUIStore } from '../state/useUIStore';
+import startIcon from '../assets/icons/start.svg';
 
 // PUBLIC_INTERFACE
 export default function Taskbar() {
@@ -22,7 +23,7 @@ export default function Taskbar() {
   return (
     <div className="taskbar" role="toolbar" aria-label="Taskbar">
       <button className="start" aria-label="Start" onClick={toggleStart}>
-        <img className="icon-20" src="/assets/start.svg" alt="Start" />
+        <img className="icon-20" src={startIcon} alt="Start" />
       </button>
       <div className="task-items" aria-label="Taskbar apps">
         {tasks.map(t => (

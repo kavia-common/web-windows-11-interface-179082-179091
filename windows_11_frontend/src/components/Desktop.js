@@ -1,11 +1,14 @@
 import React from 'react';
 import Shortcut from './Shortcut';
 import { useUIStore } from '../state/useUIStore';
+import explorerIcon from '../assets/icons/explorer.svg';
+import edgeIcon from '../assets/icons/edge.svg';
+import settingsIcon from '../assets/icons/settings.svg';
 
 const shortcuts = [
-  { id: 'explorer', label: 'File Explorer', icon: '/assets/explorer.svg' },
-  { id: 'edge', label: 'Microsoft Edge', icon: '/assets/edge.svg' },
-  { id: 'settings', label: 'Settings', icon: '/assets/settings.svg' },
+  { id: 'explorer', label: 'File Explorer', icon: explorerIcon },
+  { id: 'edge', label: 'Microsoft Edge', icon: edgeIcon },
+  { id: 'settings', label: 'Settings', icon: settingsIcon },
 ];
 
 // PUBLIC_INTERFACE

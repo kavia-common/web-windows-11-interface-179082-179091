@@ -1,5 +1,8 @@
 import React from 'react';
 import { useUIStore } from '../state/useUIStore';
+import explorerIcon from '../assets/icons/explorer.svg';
+import edgeIcon from '../assets/icons/edge.svg';
+import settingsIcon from '../assets/icons/settings.svg';
 
 // PUBLIC_INTERFACE
 export default function StartMenu() {
@@ -7,9 +10,9 @@ export default function StartMenu() {
   const { toggleStart, openWindow, focusWindow, toggleSettingsModal } = useUIStore();
 
   const apps = [
-    { id: 'explorer', title: 'File Explorer', icon: '/assets/icons/explorer.svg' },
-    { id: 'edge', title: 'Microsoft Edge', icon: '/assets/icons/edge.svg' },
-    { id: 'settings', title: 'Settings', icon: '/assets/icons/settings.svg' },
+    { id: 'explorer', title: 'File Explorer', icon: explorerIcon },
+    { id: 'edge', title: 'Microsoft Edge', icon: edgeIcon },
+    { id: 'settings', title: 'Settings', icon: settingsIcon },
   ];
 
   const openApp = (id) => {

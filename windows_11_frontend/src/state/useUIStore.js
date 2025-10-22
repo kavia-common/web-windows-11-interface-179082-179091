@@ -1,12 +1,15 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { applyThemeToDocument } from '../theme';
+import explorerIcon from '../assets/icons/explorer.svg';
+import edgeIcon from '../assets/icons/edge.svg';
+import settingsIcon from '../assets/icons/settings.svg';
 
 // Types
 const initialWindows = {
   explorer: {
     id: 'explorer',
     title: 'File Explorer',
-    icon: '/assets/explorer.svg',
+    icon: explorerIcon,
     open: false,
     minimized: false,
     zIndex: 1,
@@ -16,7 +19,7 @@ const initialWindows = {
   edge: {
     id: 'edge',
     title: 'Microsoft Edge',
-    icon: '/assets/edge.svg',
+    icon: edgeIcon,
     open: false,
     minimized: false,
     zIndex: 1,
@@ -26,7 +29,7 @@ const initialWindows = {
   settings: {
     id: 'settings',
     title: 'Settings',
-    icon: '/assets/settings.svg',
+    icon: settingsIcon,
     open: false,
     minimized: false,
     zIndex: 1,
